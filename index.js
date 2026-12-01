@@ -2363,7 +2363,8 @@ async function main() {
     if (os) {
       suiteName += `-${os}`;
     }
-    await exec.exec(`kitchen ${action} ${suiteName}`);
+    const args = suiteName ? [suiteName] : [];
+    await exec.exec(`kitchen ${action}`, args);
   } catch (error) {
     core.setFailed(error.message);
   }
