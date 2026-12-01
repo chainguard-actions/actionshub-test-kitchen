@@ -2363,7 +2363,11 @@ async function main() {
     if (os) {
       suiteName += `-${os}`;
     }
-    await exec.exec(`kitchen ${action} ${suiteName}`);
+    const args = (action || "").split(/\s+/).filter(Boolean);
+    if (suiteName) {
+      args.push(suiteName);
+    }
+    await exec.exec("kitchen", args);
   } catch (error) {
     core.setFailed(error.message);
   }
